@@ -26,6 +26,12 @@
 <script defer src="stage.js?v=4"></script>
 <script defer src="app.js?v=4"></script>
 <script defer src="hours.js"></script>
+<link rel="stylesheet" href="botany.css?v=6">
+<script defer src="botany.js?v=6"></script>
+<link rel="stylesheet" href="dripper.css?v=6">
+<script defer src="dripper.js?v=6"></script>
+<link rel="stylesheet" href="iced.css?v=6">
+<script defer src="iced.js?v=6"></script>
 </head>
 <body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="arr" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol></svg>
@@ -33,7 +39,23 @@
 <header class="top">
   <a href="#home" class="logo" aria-label="Sova home">Sova<sup>™</sup></a>
   <nav id="links" aria-label="Main">
-    <a href="#tasting">Find my coffee</a><a href="#shop">Shop coffee</a><a href="#origins">Origins</a><a href="#roast">Roasting</a><a href="#guide">Brew guide</a><a href="#story">Our story</a>
+    <a href="#tasting">Find my coffee</a>
+    <a href="#shop">Shop coffee</a>
+    <a href="#botany">The plant</a>
+    <a href="#origins" class="mobile-story">Origins</a>
+    <a href="#roast" class="mobile-story">Roasting</a>
+    <a href="#dripper">Pour-over</a>
+    <a href="#guide" class="mobile-story">Brew guide</a>
+    <a href="#timer" class="mobile-story">Brew timer</a>
+    <a href="#iced">Iced drinks</a>
+    <a href="#story" class="mobile-story">Our story</a>
+    <details class="chapter-list"><summary>Explore</summary><div>
+      <a href="#origins">Origins</a>
+      <a href="#roast">Roasting</a>
+      <a href="#guide">Brew guide</a>
+      <a href="#timer">Brew timer</a>
+      <a href="#story">Our story</a>
+    </div></details>
   </nav>
   <button id="bag"><svg width="17" height="19" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 7h14l1.5 13h-17zM6.5 9V5a3.5 3.5 0 0 1 7 0v4"/></svg><span>Bag (<span id="count">0</span>)</span></button>
   <button id="menu" aria-controls="links" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
@@ -96,8 +118,10 @@
   </section>
   <section id="tasting"></section>
   <section id="shop"></section>
+  <section id="botany"></section>
   <section id="origins"></section>
   <section id="roast"></section>
+  <section id="dripper"></section>
   <section id="guide">
     <div>
       <div class="label">Brew guide</div>
@@ -135,6 +159,7 @@
     </div>
     <svg class="hills" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1600 300"></svg>
   </section>
+  <section id="iced" aria-label="Iced coffee recipes"></section>
   <section id="story">
     <div class="story-photo">
       <img loading="lazy" decoding="async" width="1122" height="1402" alt="Beans cooling under the brass drum of a coffee roaster in warm window light" src="assets/roastery.jpg">
@@ -152,4 +177,3 @@
 <footer><a href="#home" class="logo">Sova<sup>™</sup></a><span>Concept store · Demo checkout</span><a href="#home">Back to top ↑</a></footer>
 </body>
 </html>
-
