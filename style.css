@@ -137,5 +137,5 @@ footer span{font-size:12px;font-weight:500}
   #play{visibility:hidden}
 }
 @media(max-width:1080px){#notes{display:none}}
-@media(max-width:360px){#next span{display:none}#next{padding:12px}#next svg{width:21px;height:21px}}
+@media(max-width:360px){#next span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}#next{padding:12px}#next svg{width:21px;height:21px}}
 @media(max-height:680px) and (orientation:portrait){.editorial{top:var(--header)}#discover{padding:.6em 1.25em}}

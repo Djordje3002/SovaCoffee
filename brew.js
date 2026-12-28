@@ -372,6 +372,24 @@ window.createBrew = function createBrew(canvas, images) {
     }
     steam(coffeeX,potY-potSize*.28,265,188,t,brew*(1-lift))
     mug(cupX,cupY,cupSize,rise,1-ease(3.09,3.83,p),t)
+    // Bridge the meniscus inside the tilted glass to the moving stream.
+    if(fill>0){
+      ctx.save()
+      ctx.globalAlpha=fill*(1-exit)
+      const top=potY+potSize*max(-.045+.048*sin(angle),.474*sin(angle)-.266*cos(angle)-.017)
+      const start=spoutX-potSize*.151
+      const reach=21*sqrt(fill)
+      ctx.fillStyle=gradient(ctx.createLinearGradient(start,top,spoutX+reach,spoutY),[
+        [0,'#69331a00'],[.34,'#683217d9'],[.7,'#531b04'],[1,'#aa4714']
+      ])
+      ctx.beginPath()
+      ctx.moveTo(start,top)
+      ctx.bezierCurveTo(spoutX-16,top-2,spoutX+reach*.86,top,spoutX+reach*.95,spoutY+2)
+      ctx.lineTo(spoutX-reach*.9,spoutY+2)
+      ctx.quadraticCurveTo(spoutX-reach*1.16,top+2,start,top+9)
+      ctx.fill()
+      ctx.restore()
+    }
     stream(spoutX,spoutY,cupX,surface,t,fill)
     const drop = ease(3.51,3.87,p)
     if(drop>0 && drop<1){
