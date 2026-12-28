@@ -7,7 +7,9 @@
 }
 #home{height:655svh}
 .film,#launch,.sunlight,.orbit,.product,.garnish,#packet{position:absolute;inset:0}
-.film{visibility:hidden}
+.film{visibility:hidden;mix-blend-mode:multiply}
+.film .cta{background-color:#301b10}
+.film .cta:hover{background-color:var(--rust)}
 #launch{--tint:#edab73;--accent:#a23c16;--sun:#ffe6b8;--side:min(60vw,94svh);--cx:60%;--cy:49%;--rust:var(--accent);isolation:isolate}
 #launch[data-index="1"]{--tint:#d48e75;--accent:#872f21;--sun:#f5c39a}
 #launch[data-index="2"]{--tint:#b3bb81;--accent:#495527;--sun:#f9efbd}
@@ -21,7 +23,8 @@
 }
 .sunlight:after{content:"";position:absolute;inset:0;opacity:.072;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='158' height='158'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23grain)' opacity='.93' d='M0 0h158v158H0z'/%3E%3C/svg%3E")}
 .terrain{position:absolute;bottom:-4%;width:100%;height:45%;stroke:var(--accent);stroke-width:.75;opacity:.25;fill:none;mask-image:linear-gradient(94deg,#0006,transparent 30%,#000 87%);pointer-events:none}
-.still-life{width:var(--side);height:var(--side);position:absolute;left:var(--cx);top:var(--cy);translate:-50% -50%;pointer-events:none}
+/* Keep the bean photographs in the same blending context as the sky. */
+.still-life{width:var(--side);height:var(--side);position:absolute;left:calc(var(--cx) - var(--side) / 2);top:calc(var(--cy) - var(--side) / 2);pointer-events:none}
 .orbit,.garnish{pointer-events:none}
 .orbit>* , .garnish>*{position:absolute;aspect-ratio:1;translate:-50% -50%;transform-origin:50% 50%}
 .orbit img,.garnish img{mix-blend-mode:multiply}
