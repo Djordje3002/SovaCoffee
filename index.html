@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f8f6f0">
 <title>Sova — Specialty Coffee Roasters</title>
-<meta name="description" content="Follow a coffee from whole bean to the first sip, explore three single origins and build your own brew recipe.">
+<meta name="description" content="Turn a bag in 3D, find your match and follow a coffee from whole bean to the first sip, explore three single origins and build your own brew recipe.">
 <link rel="icon" href="sun.svg">
 <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/bean.jpg" as="image">
@@ -14,11 +14,17 @@
 <link rel="stylesheet" href="origins.css?v=2">
 <link rel="stylesheet" href="roast.css">
 <link rel="stylesheet" href="hours.css?v=2">
-<script defer src="brew.js?v=3"></script>
-<script defer src="shop.js"></script>
+<link rel="stylesheet" href="tasting.css?v=4">
+<link rel="stylesheet" href="stage.css?v=4">
+<script defer src="brew.js?v=4"></script>
+<script defer src="shop.js?v=4"></script>
 <script defer src="origins.js"></script>
 <script defer src="roast.js"></script>
-<script defer src="app.js?v=3"></script>
+<script defer src="tasting.js?v=4"></script>
+<script defer src="three.min.js?v=4"></script>
+<script defer src="pouch.js?v=4"></script>
+<script defer src="stage.js?v=4"></script>
+<script defer src="app.js?v=4"></script>
 <script defer src="hours.js"></script>
 </head>
 <body>
@@ -27,7 +33,7 @@
 <header class="top">
   <a href="#home" class="logo" aria-label="Sova home">Sova<sup>™</sup></a>
   <nav id="links" aria-label="Main">
-    <a href="#shop">Shop coffee</a><a href="#origins">Origins</a><a href="#roast">Roasting</a><a href="#guide">Brew guide</a><a href="#story">Our story</a>
+    <a href="#tasting">Find my coffee</a><a href="#shop">Shop coffee</a><a href="#origins">Origins</a><a href="#roast">Roasting</a><a href="#guide">Brew guide</a><a href="#story">Our story</a>
   </nav>
   <button id="bag"><svg width="17" height="19" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 7h14l1.5 13h-17zM6.5 9V5a3.5 3.5 0 0 1 7 0v4"/></svg><span>Bag (<span id="count">0</span>)</span></button>
   <button id="menu" aria-controls="links" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
@@ -35,6 +41,34 @@
 <main>
   <section id="home" aria-label="The coffee ritual">
     <div class="screen">
+      <div id="launch" role="region" aria-label="Featured coffees" aria-roledescription="carousel">
+        <div class="sunlight"></div>
+        <svg class="terrain" viewBox="0 0 1440 430" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="still-life">
+          <div class="orbit" aria-hidden="true"></div>
+          <div class="contact"></div>
+          <div class="product">
+            <img class="print" src="assets/ethiopia.jpg" alt="" width="640" height="800">
+            <canvas id="packet" aria-hidden="true"></canvas>
+          </div>
+          <div class="garnish" aria-hidden="true"></div>
+          <button id="turn" aria-label="Turn the coffee bag"><svg viewBox="0 0 40 23" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 6C-4 8-1 18 20 18S44 8 28 6M15 13l6 5-6 4"/></svg><span>Drag to turn</span></button>
+        </div>
+        <div class="feature" aria-live="polite" aria-atomic="true">
+          <div class="label">Ethiopia · Light roast</div>
+          <h2>Guji <em>Bloom.</em></h2>
+          <p>Mandarin, jasmine, wild honey</p>
+          <button class="cta" id="buy" aria-haspopup="dialog"><span>Shop Guji · €22</span><svg aria-hidden="true"><use href="#arr"/></svg></button>
+        </div>
+        <a href="#tasting" class="seal" aria-label="Find my coffee">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <defs><path id="ring" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1 -92 0"/></defs>
+            <text><textPath href="#ring" textLength="288">FIND MY COFFEE ✦ FIND MY COFFEE ✦ </textPath></text>
+          </svg>
+          <img src="sun.svg" alt="">
+        </a>
+      </div>
+      <div class="film">
       <canvas id="ritual" role="img" aria-label="Two roasted coffee beans crumble into a glass brewer, then coffee pours into a ceramic cup."></canvas>
       <div class="editorial">
         <div class="label" id="sub">Specialty coffee roasters</div>
@@ -45,7 +79,13 @@
       <nav class="steps" aria-label="Brewing stages">
         <button aria-current="step">Bean</button><button>Grind</button><button>Brew</button><button>Pour</button><button>Taste</button>
       </nav>
+      </div>
       <div class="caption">
+        <div class="switches">
+          <button id="prev-bean" aria-label="Previous coffee"><svg aria-hidden="true"><use href="#arr"/></svg></button>
+          <span id="edition">01</span><i></i><span>03</span>
+          <button id="next-bean" aria-label="Next coffee"><svg aria-hidden="true"><use href="#arr"/></svg></button>
+        </div>
         <div class="folio"><span id="number">01</span><i></i><span>05</span></div>
         <button id="next"><svg aria-hidden="true"><use href="#arr"/></svg><span>Scroll to brew</span></button>
         <button id="play"><i aria-hidden="true"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="17" pathLength="100"/></svg></i><span>Play film</span></button>
@@ -54,6 +94,7 @@
       <noscript>Enable JavaScript for the animated brew and the sample shop.</noscript>
     </div>
   </section>
+  <section id="tasting"></section>
   <section id="shop"></section>
   <section id="origins"></section>
   <section id="roast"></section>
@@ -111,3 +152,4 @@
 <footer><a href="#home" class="logo">Sova<sup>™</sup></a><span>Concept store · Demo checkout</span><a href="#home">Back to top ↑</a></footer>
 </body>
 </html>
+

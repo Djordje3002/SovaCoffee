@@ -17,6 +17,7 @@
       description: 'Blackcurrant and pink grapefruit give this Nyeri coffee its juicy character. A slow pour brings out a soft cane sugar sweetness as the cup cools.'
     }
   ]
+  window.sovaCoffees = coffees
   const grinds = ['Whole bean', 'Filter', 'Espresso']
   const shop = document.getElementById('shop')
   const bag = document.getElementById('bag')
@@ -52,6 +53,17 @@
       </article>`).join('')}
     </div>`
   shop.querySelectorAll('.sv-card').forEach((el,i) => {
+    const frame=el.querySelector('.sv-photo')
+    frame.addEventListener('pointermove',event=>{
+      if(event.pointerType!=='mouse')return
+      const box=frame.getBoundingClientRect()
+      frame.style.setProperty('--ry',((event.clientX-box.left)/box.width-.5)*14+'deg')
+      frame.style.setProperty('--rx',(.5-(event.clientY-box.top)/box.height)*12+'deg')
+    })
+    frame.addEventListener('pointerleave',()=>{
+      frame.style.removeProperty('--rx')
+      frame.style.removeProperty('--ry')
+    })
     el.querySelector('.sv-open').onclick = () => showCoffee(i)
     el.querySelector('.sv-quick').onclick = () => add(i, 0, 1)
   })
@@ -225,3 +237,4 @@
     }
   }
 })()
+

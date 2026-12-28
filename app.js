@@ -17,6 +17,29 @@
   const smooth = x => {const f=clamp(x);return f*f*(3-2*f)}
   let w,h,limit,unit,scale,draw,visible=true,active=-1,raf=0,last=0,time=0
   let progress=0,playing=false,elapsed=0,dx=0,dy=0,px=0,py=0
+  let coffeeIndex=0
+  function select(i){
+    coffeeIndex=i
+    const c=window.sovaCoffees[i]
+    const [name]=c.name.split(' ')
+    const notes=c.notes.split(', ')
+    chapters[3].splice(3,2,[
+      'Pour in small circles. Guji Bloom opens with jasmine and finishes with the sweetness of wild honey.',
+      'Huila Cacao stands up to a splash of milk. Its dark chocolate finish comes through in every sip.',
+      'A slow pour brings out the cane sugar sweetness behind Nyeri Ruby’s bright grapefruit notes.'
+    ][i],'Meet '+c.name)
+    chapters[4].splice(3,3,[
+      'Let the cup cool a little. The first hint of jasmine gives way to the brighter taste of mandarin.',
+      'As the cup cools, the fruit comes forward. Look for a little cherry behind the chocolate.',
+      'Look for a spark of pink grapefruit in the first sip and a deeper blackcurrant note as the cup cools.'
+    ][i],'Find your coffee','#tasting')
+    $$('#notes span').forEach((tag,j)=>{
+      const label=[name+', '+c.origin,notes[1],notes[0]][j]
+      tag.textContent=label[0].toUpperCase()+label.slice(1)
+    })
+  }
+  const stage=window.createStage({select,schedule,stop,reduce})
+  const lead=1.2, intro=4.6, duration=21.6+intro
   function updateChapter(index){
     active=index
     const [sub,first,second,detail,cta,href]=chapters[index]
@@ -27,7 +50,7 @@
     $('#discover span').textContent=cta
     $('#discover').href=href
     $('#number').textContent='0'+(index+1)
-    $('#next span').textContent=index===4?'See the roasts':'Scroll to brew'
+    $('#next span').textContent=index===4?'Find your match':'Scroll to brew'
     steps.forEach((b,i)=>i===index?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'))
     if(!reduce.matches){
       for(const [i,el] of $$('#sub,h1 span,#detail,#discover,#number').entries()){
@@ -44,8 +67,9 @@
     canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale)
     ctx.setTransform(scale,0,0,scale,0,0)
     limit=home.offsetHeight-h
-    unit=limit/4.38
-    if(!playing)progress=clamp(scrollY/unit,0,4)
+    unit=limit/(4.38+lead)
+    stage.resize()
+    if(!playing)progress=clamp(scrollY/unit-lead,-lead,4)
     schedule()
   }
   // Keep film playback and native scrolling on the same timeline so either
@@ -60,8 +84,8 @@
   }
   function go(i){
     stop()
-    if(i>4){$('#shop').scrollIntoView();return}
-    window.scrollTo({top:Math.max(i,0)*unit,behavior:reduce.matches?'instant':'smooth'})
+    if(i>4){$('#tasting').scrollIntoView();return}
+    window.scrollTo({top:Math.max(i+lead,0)*unit,behavior:reduce.matches?'instant':'smooth'})
   }
   function filmEase(f){return .36*f+.64*smooth((f-.11)/.78)}
   function filmOffset(progress){
@@ -76,38 +100,47 @@
   }
   play.onclick=()=>{
     if(playing){stop();return}
-    if(progress>3.96)progress=time=0
-    elapsed=filmOffset(progress)
+    if(progress>3.96){progress=-lead;time=0}
+    if(progress<0){
+      const f=clamp(1+progress/lead)
+      let a=0,b=1
+      for(let j=0;j<15;j++){
+        const m=(a+b)/2
+        if(smooth(m)<f)a=m
+        else b=m
+      }
+      elapsed=f===0?0:1.3+(a+b)*.5*(intro-1.3)
+    }else elapsed=intro+filmOffset(progress)
     playing=true
     play.classList.add('running')
     $('#play span').textContent='Stop film'
     schedule()
   }
-  next.onclick=()=>go(active+1)
+  next.onclick=()=>go(progress<-.12?0:active+1)
   steps.forEach((el,i)=>el.onclick=()=>go(i))
-  $('#discover').onclick=e=>{stop();if(active===3){e.preventDefault();window.showCoffee(1)}}
+  $('#discover').onclick=e=>{stop();if(active===3){e.preventDefault();window.showCoffee(coffeeIndex)}}
   function render(now){
     raf=0
     const dt=clamp((now-last)/1000,0,.055)
     last=now
     if(!visible||document.hidden)return
     const still=reduce.matches
-    if(draw)time+=dt
+    time+=dt
     if(playing){
       elapsed+=dt
-      const n=clamp((elapsed-1.3)/4.4,0,4),f=n%1
-      progress=Math.floor(n)+filmEase(f)
-      window.scrollTo({top:progress*unit,behavior:'instant'})
-      $('#play circle').style.strokeDashoffset=100*(1-clamp(elapsed/21.6))
-      if(elapsed>=21.6)stop()
+      const n=clamp((elapsed-intro-1.3)/4.4,0,4),f=n%1
+      progress=elapsed<intro?-lead*(1-smooth((elapsed-1.3)/(intro-1.3))):Math.floor(n)+filmEase(f)
+      window.scrollTo({top:(progress+lead)*unit,behavior:'instant'})
+      $('#play circle').style.strokeDashoffset=100*(1-clamp(elapsed/duration))
+      if(elapsed>=duration)stop()
     }else{
-      const target=clamp(scrollY/unit,0,4)
-      progress=still?Math.round(target):progress+(target-progress)*(1-Math.exp(-dt*8.6))
+      const target=clamp(scrollY/unit-lead,-lead,4)
+      progress=still?(target<-.6?-lead:Math.max(0,Math.round(target))):progress+(target-progress)*(1-Math.exp(-dt*8.6))
       if(Math.abs(target-progress)<.0005)progress=target
     }
-    const index=Math.round(progress)
+    const index=Math.max(0,Math.round(progress))
     if(index!==active)updateChapter(index)
-    const strength=smooth((Math.abs(progress-index)-.26)/.24)
+    const strength=smooth((Math.abs(Math.max(0,progress)-index)-.26)/.24)
     copy.style.opacity=1-strength*.16
     const notes=smooth((progress-3.64)/.36)
     $('#notes').style.opacity=notes
@@ -125,9 +158,13 @@
     const y=h*(mobile?.597:.51)+(still?0:py*6)
     const width=w*(mobile?.93:.462)
     const height=h*(mobile?.562:.793)
-    ctx.clearRect(0,0,w,h)
-    if(draw)draw({progress,time,x,y,width,height,reduced:still})
-    if(!still && draw && !document.querySelector('dialog[open]'))schedule()
+    const entrance=clamp(1+progress/lead)
+    stage.draw(entrance,dt,time,px,py)
+    if(entrance>.35){
+      ctx.clearRect(0,0,w,h)
+      if(draw)draw({progress:Math.max(0,progress),time,x,y,width,height,reduced:still,entrance})
+    }
+    if((!still || playing) && !document.querySelector('dialog[open]'))schedule()
   }
   const closeMenu=()=>menu.setAttribute('aria-expanded','false')
   menu.onclick=()=>menu.setAttribute('aria-expanded',String(menu.getAttribute('aria-expanded')!=='true'))
@@ -140,6 +177,16 @@
     if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||$('dialog[open]')||e.target.matches('input,textarea,select'))return
     if(['PageUp','PageDown','Home','End'].includes(e.key)||(e.key===' '&&!e.target.closest('button')))stop()
     if(scrollY<=limit+1 && e.key.startsWith('Arrow')){
+      if(progress<-.12 && ['ArrowLeft','ArrowRight'].includes(e.key)){
+        e.preventDefault()
+        stage.change(e.key==='ArrowRight'?1:-1)
+        return
+      }
+      if(active===0 && (progress<-.12 || ['ArrowUp','ArrowLeft'].includes(e.key))){
+        e.preventDefault()
+        go(e.key==='ArrowDown'?0:-lead)
+        return
+      }
       e.preventDefault()
       go(active+(['ArrowDown','ArrowRight'].includes(e.key)?1:-1))
     }
@@ -149,10 +196,11 @@
     $('.top').classList.toggle('solid',scrollY>limit-2)
     visible=scrollY<limit+h
     if(visible)schedule()
+    else if(!playing)progress=4
   }
   window.addEventListener('scroll',locate,{passive:true})
   window.addEventListener('pointermove',e=>{
-    if(e.pointerType==='mouse'){dx=2*e.clientX/w-1;dy=2*e.clientY/h-1}
+    if(e.pointerType==='mouse'&&!reduce.matches){dx=2*e.clientX/w-1;dy=2*e.clientY/h-1}
   })
   window.addEventListener('resize',resize)
   document.addEventListener('visibilitychange',schedule)
@@ -195,3 +243,4 @@
   dose.oninput=recipe
   recipe()
 })()
+

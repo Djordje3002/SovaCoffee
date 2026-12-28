@@ -271,16 +271,16 @@ window.createBrew = function createBrew(canvas, images) {
     }
     ctx.restore()
   }
-  function seedToDust(side,p,t,toX,toY,still){
+  function seedToDust(side,p,t,toX,toY,still,arrival){
     const entrance=still?0:ease(1.7+(side>0?.2:0),0,t)*ease(.45,0,p)
     const stage = ease(0,1.43,p)
     const erosion = ease(.26,1.47,p+(side<0?.04:-.04))
     const fade = ease(1.63,1.22,p)
     if(!fade) return
-    const size = mix(side===1?419:464,275,stage)
-    const angle = side*(.37+.053*sin(t*1.08+side)+stage*.24+entrance*.61)
-    const x = side*(mix(183,116,stage)+entrance*35+4*cos(t+.8*side))
-    const y = mix(248+side*15,181,stage)-entrance*24+7*sin(t*1.34+side)
+    const size = mix(side===1?419:464,275,stage)*(1-.82*arrival)
+    const angle = side*(.37+.053*sin(t*1.08+side)+stage*.24+entrance*.61+arrival*2.45)
+    const x = side*(mix(183,116,stage)+entrance*35-arrival*143+4*cos(t+.8*side))
+    const y = mix(248+side*15,181,stage)-entrance*24-arrival*216+7*sin(t*1.34+side)
     const edge = mix(.485,-.5,erosion)
     const dx = side*(.008-.02*erosion)
     const dy = min(.389,edge-.017)
@@ -346,7 +346,7 @@ window.createBrew = function createBrew(canvas, images) {
     }
     ctx.restore()
   }
-  return function drawBrew({progress,time,x,y,width,height,reduced}){
+  return function drawBrew({progress,time,x,y,width,height,reduced,entrance=1}){
     const p = min(4,max(0,progress))
     const t = reduced ? 0 : time
     const scale = min(width/800,height/1000)
@@ -365,7 +365,8 @@ window.createBrew = function createBrew(canvas, images) {
     const angle = pour*(1.05+.016*sin(t*1.37))-.57*exit
     const potSize = 423+96*grindIn+232*brew-326*lift-96*exit
     const potX = mix(-.058*potSize,-183,lift)-78*exit
-    const potY = mix(965-.416*potSize,244,lift)-246*exit+lift*sin(t*1.84)*4
+    const arrival = reduced?0:1-ease(.36,.97,entrance)
+    const potY = arrival*510+mix(965-.416*potSize,244,lift)-246*exit+lift*sin(t*1.84)*4
     const level = (191-76*grindIn)*(1-brew)
     const grounds = (.57+.43*grindIn)*(1-ease(1.25,1.94,p))
     const coffeeX = potX+.06*potSize
@@ -378,11 +379,11 @@ window.createBrew = function createBrew(canvas, images) {
     const spoutY = potY+potSize*(.467*sin(angle)-.268*cos(angle))
     const fill = ease(2.69,2.98,p)*ease(3.58,3.23,p)
     const water = ease(1.43,1.88,p)*ease(2.32,2.04,p)
-    shadow(coffeeX,962,potSize*.585,.78*(1-lift))
+    shadow(coffeeX,962,potSize*.585,.78*(1-lift)*(1-arrival))
     shadow(cupX,964,cupSize*.47,rise*.84)
     carafe(potX,potY,potSize,angle,level,grounds,t,1-exit)
-    seedToDust(-1,p,t,coffeeX,coffeeY,reduced)
-    seedToDust(1,p,t,coffeeX,coffeeY,reduced)
+    seedToDust(-1,p,t,coffeeX,coffeeY,reduced,arrival)
+    seedToDust(1,p,t,coffeeX,coffeeY,reduced,arrival)
     if(water){
       const origin = coffeeX+56*cos(t*1.32)
       const depth = coffeeY-28
@@ -422,3 +423,4 @@ window.createBrew = function createBrew(canvas, images) {
     ctx.restore()
   }
 }
+

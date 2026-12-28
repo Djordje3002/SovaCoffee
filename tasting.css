@@ -1,0 +1,243 @@
+/* The tasting room */
+#tasting {
+  --depth: 0;
+  --ease-taste: cubic-bezier(.19,1,.22,1);
+  --taste-size: clamp(156px, min(20vw, 31svh), 340px);
+  display: grid;
+  align-items: center;
+  grid-template-rows: auto 1fr auto;
+  gap: clamp(24px, 4svh, 64px);
+  min-height: min(96svh, 1100px);
+  padding: clamp(24px, 4svh, 54px) var(--gutter);
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--taste-paper);
+  color: var(--ink);
+  text-align: center;
+  scroll-margin-top: var(--header);
+  transition: background-color .65s;
+}
+#tasting:empty { display: none }
+#tasting .taste-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  text-align: left;
+}
+#tasting .taste-bar :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font: 600 13px var(--sans);
+}
+#tasting [data-back] { justify-self: start }
+#tasting :is(.taste-bar a, [data-reset]) { justify-self: end; grid-column: 3 }
+#tasting .taste-bar svg, .taste-arrow svg {
+  width: 20px;
+  height: 20px;
+}
+.taste-bar a svg { transform: rotate(90deg) }
+.taste-bar [data-back] svg { transform: rotate(180deg) }
+.taste-detail {
+  display: block;
+  font: 700 11px/1.5 var(--sans);
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--rust);
+}
+.taste-controls .taste-detail { grid-column: 2 }
+.taste-stage {
+  min-height: calc(var(--taste-size) + clamp(310px, 25vw, 460px));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(30px, 5svh, 76px);
+}
+#tasting h2 {
+  margin: 0;
+  outline: none;
+  font: 400 clamp(80px, 9.5vw, 172px)/.99 var(--serif);
+  letter-spacing: -.071em;
+}
+#tasting h2 em { color: var(--rust); font-weight: 400 }
+#tasting p {
+  margin: 18px auto 0;
+  font: 500 clamp(15px, 1.28vw, 20px)/1.55 var(--sans);
+  letter-spacing: -.025em;
+}
+.taste-choices, .taste-result {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(18px, 4vw, 80px);
+}
+#tasting .taste-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(26vw, 460px);
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+}
+.taste-art {
+  position: relative;
+  display: block;
+  width: var(--taste-size);
+  height: var(--taste-size);
+  flex: none;
+  --lift: 45px;
+  --tilt: -12deg;
+}
+.taste-choice:nth-child(2) .taste-art { --lift: -30px; --tilt: 16deg }
+.taste-choice:nth-child(3) .taste-art, .taste-result .taste-art:last-child {
+  --lift: 54px;
+  --tilt: 13deg;
+}
+.taste-float {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+.taste-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 14px 10px #6e35081a);
+  user-select: none;
+}
+.taste-art svg:not(:only-child) { width: 71%; flex: none }
+.taste-art svg + svg { margin-left: -18%; transform: translateY(16%) rotate(13deg) }
+.taste-art svg:first-child:not(:only-child) { transform: translateY(-12%) rotate(-15deg) }
+.taste-caption {
+  position: relative;
+  margin-top: clamp(22px, 3vw, 48px);
+  font: 400 clamp(32px, 3.6vw, 68px)/1.06 var(--serif);
+  letter-spacing: -.055em;
+  white-space: nowrap;
+}
+.taste-caption svg {
+  position: absolute;
+  inset: -18% -13%;
+  width: 126%;
+  height: 148%;
+  overflow: visible;
+  stroke: var(--rust);
+  stroke-width: 1.5;
+  fill: none;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transform: rotate(-3deg);
+}
+.taste-caption path { vector-effect: non-scaling-stroke }
+.taste-choice .taste-detail { margin-top: 20px }
+.taste-arrow {
+  display: grid;
+  place-items: center;
+  margin-top: 22px;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #271b144d;
+  border-radius: 50%;
+}
+#tasting .taste-choice:is(:hover, :focus-visible) .taste-arrow {
+  background-color: var(--ink);
+  color: white;
+}
+#tasting .taste-choice:is(:hover, :focus-visible) .taste-caption svg { stroke-dashoffset: 0 }
+.taste-result { gap: 1vw }
+.taste-result .taste-art { width: min(20vw,390px); height: min(20vw,390px) }
+.taste-result .taste-copy { width: min(48vw, 890px) }
+.taste-result .cta { margin-top: 0 }
+.taste-result .taste-detail { margin-bottom: 26px }
+#tasting .taste-result h2 { font-size: clamp(76px, 8vw, 150px) }
+#tasting .taste-result p { max-width: 34ch; margin-bottom: 32px }
+.taste-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .taste-observed:not(.taste-live) .taste-stage { opacity: 0 }
+  .taste-live .taste-copy > *, .taste-live .taste-choice, .taste-live .taste-result .taste-art {
+    animation: taste-in .88s var(--ease-taste) both;
+    animation-delay: calc(.14s + var(--position, 0) * .09s);
+  }
+  .taste-live .taste-copy > :first-child { animation-delay: 0s }
+  .taste-live .taste-copy > :nth-child(3) { animation-delay: .2s }
+  .taste-live .taste-copy > :nth-child(4) { animation-delay: .26s }
+  .taste-live .taste-result .taste-art:last-child { animation-delay: .24s }
+  .taste-float {
+    transform: translateY(calc(var(--depth) * var(--lift))) rotate(calc(var(--depth) * var(--tilt)));
+    transition: transform .17s ease-out;
+  }
+  .taste-live .taste-art svg:only-child {
+    animation: taste-drift 5s ease-in-out infinite alternate;
+    animation-delay: calc(-1.55s * var(--position, 0));
+  }
+  .taste-choice .taste-art, .taste-arrow {
+    transition: transform .65s var(--ease-taste), color .36s, background-color .36s;
+  }
+  .taste-caption svg { transition: stroke-dashoffset .55s ease-in-out }
+  .taste-choice:is(:hover, :focus-visible) .taste-art {
+    transform: translateY(-4%) scale(1.11) rotate(var(--tilt));
+  }
+  .taste-choice:active .taste-art { transform: scale(.94); transition-duration: .12s }
+  .taste-choice:is(:hover, :focus-visible) .taste-arrow { transform: rotate(-35deg) }
+  @keyframes taste-in {
+    from { opacity: 0; transform: translateY(38px) scale(.95) }
+    to { opacity: 1; transform: none }
+  }
+  @keyframes taste-drift {
+    from { transform: translateY(2%) rotate(-2deg) }
+    to { transform: translateY(-3%) rotate(3deg) }
+  }
+}
+@media (max-width: 850px) {
+  #tasting {
+    --taste-size: clamp(85px, min(25vw, 14svh), 120px);
+    min-height: 92svh;
+    gap: 20px;
+  }
+  #tasting .taste-bar :is(button, a) { font-size: 12px; gap: 5px }
+  #tasting h2 { font-size: clamp(43px, 12vw, 88px) }
+  #tasting p { font-size: 14px; margin-top: 12px }
+  #tasting .taste-stage { min-height: calc(3 * var(--taste-size) + 180px) }
+  .taste-choices { flex-direction: column; gap: 0 }
+  #tasting .taste-choice {
+    width: min(100%, 530px);
+    display: grid;
+    grid-template-columns: var(--taste-size) 1fr 34px;
+    text-align: left;
+    column-gap: 6vw;
+    padding-block: 8px;
+  }
+  #tasting .taste-choice + .taste-choice { border-top: 1px solid #271b1426 }
+  .taste-choice .taste-art {
+    grid-area: 1/1/3/2;
+    --lift: 12px !important;
+  }
+  .taste-caption {
+    margin: 0;
+    font-size: clamp(25px, 6.5vw, 40px);
+    justify-self: start;
+    grid-area: 1/2/3/3;
+  }
+  .taste-choice:has(.taste-detail) .taste-caption { grid-area: 1/2/2/3; align-self: end }
+  .taste-choice .taste-detail { margin-top: 8px; align-self: start; font-size: 9px; letter-spacing: .05em }
+  .taste-arrow { width: 34px; height: 34px; margin: 0; grid-area: 1/3/3/4 }
+  .taste-result { flex-wrap: wrap; column-gap: 6vw; row-gap: 42px }
+  .taste-result .taste-art { width: min(33vw, 165px); height: min(33vw, 165px); --lift: 25px }
+  .taste-result .taste-copy { width: 100%; order: 2 }
+  #tasting .taste-result h2 { font-size: clamp(52px, 15vw, 88px) }
+  .taste-detail { font-size: 10px; letter-spacing: .1em }
+}
+@media (prefers-reduced-motion: reduce) {
+  #tasting { transition: none }
+}
