@@ -1,6 +1,6 @@
 /* At origin */
 #origins {
-  position:relative; isolation:isolate; overflow:hidden;
+  position:relative; isolation:isolate; overflow:hidden; overflow:clip;
   scroll-margin-top:var(--header);
   min-height:clamp(540px,calc(100svh - var(--header)),1100px);
   padding:clamp(20px,4svh,60px) var(--gutter) clamp(46px,8svh,120px);
