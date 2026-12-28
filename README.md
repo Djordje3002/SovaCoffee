@@ -9,7 +9,13 @@ Sova is a fictional specialty coffee roaster in Belgrade. The interactive film f
 - Scroll forward or back, use the arrow keys, or select Bean, Grind, Brew, Pour or Taste.
 - Play film runs a 22-second sequence. Scrolling returns control to you.
 - [Shop three origins](https://djordje3002.github.io/SovaCoffee/#shop), select a grind and try the bag. It saves to local storage when available. Checkout is a simulation. No orders, payments or personal data are sent.
+- [Visit the growing regions](https://djordje3002.github.io/SovaCoffee/#origins). Swipe or use the arrows to travel between Guji, Huila and Nyeri. Each view opens its corresponding coffee.
+- [Compare roasts](https://djordje3002.github.io/SovaCoffee/#roast). Scroll through the dial or select a roast to see how body and brightness change.
 - [Set a recipe](https://djordje3002.github.io/SovaCoffee/#guide) for pour-over, French press or espresso. The calculator uses water weight for filter methods and beverage yield for espresso.
+- [Brew along](https://djordje3002.github.io/SovaCoffee/#timer). The countdown follows your recipe with cues for each step. Pause or reset it at any time. Changing the dose or method prepares a fresh timer.
+- [Inside the roastery](https://djordje3002.github.io/SovaCoffee/#story) closes the story with a view of the cooling tray.
+
+The landscapes and roastery are generated illustrations of the fictional brand. They do not document specific farms or a physical shop.
 
 ## Run locally
 

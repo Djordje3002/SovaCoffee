@@ -271,15 +271,16 @@ window.createBrew = function createBrew(canvas, images) {
     }
     ctx.restore()
   }
-  function seedToDust(side,p,t,toX,toY){
+  function seedToDust(side,p,t,toX,toY,still){
+    const entrance=still?0:ease(1.7+(side>0?.2:0),0,t)*ease(.45,0,p)
     const stage = ease(0,1.43,p)
     const erosion = ease(.26,1.47,p+(side<0?.04:-.04))
     const fade = ease(1.63,1.22,p)
     if(!fade) return
     const size = mix(side===1?419:464,275,stage)
-    const angle = side*(.37+.053*sin(t*1.08+side)+stage*.24)
-    const x = side*(mix(183,116,stage)+4*cos(t+.8*side))
-    const y = mix(248+side*15,181,stage)+7*sin(t*1.34+side)
+    const angle = side*(.37+.053*sin(t*1.08+side)+stage*.24+entrance*.61)
+    const x = side*(mix(183,116,stage)+entrance*35+4*cos(t+.8*side))
+    const y = mix(248+side*15,181,stage)-entrance*24+7*sin(t*1.34+side)
     const edge = mix(.485,-.5,erosion)
     const dx = side*(.008-.02*erosion)
     const dy = min(.389,edge-.017)
@@ -319,6 +320,24 @@ window.createBrew = function createBrew(canvas, images) {
       [0,'#4a1604'],[.68,'#832e07'],[.82,'#c6792e'],[.94,'#e0a450'],[1,'#dd9f4800']
     ])
     ellipse(0,0,373,369,foam)
+    // Spirals of pale crema open up just before the rosetta is revealed.
+    const spiral=sin(PI*crema)
+    if(spiral>.001){
+      ctx.save()
+      ctx.rotate(2.9*crema+.09*sin(t*2))
+      for(let s=0;s<3;s++){
+        ctx.rotate(tau/3)
+        for(let j=0;j<4;j++){
+          ctx.beginPath()
+          ctx.moveTo(-12,3)
+          ctx.bezierCurveTo(49+j*26,87+j*9,317,110-j*22,287-j*16,-120)
+          ctx.bezierCurveTo(263-j*11,-68,230,75-j*31,10,4)
+          ctx.fillStyle='rgba(255,228,175,'+(.42*spiral)+')'
+          ctx.fill()
+        }
+      }
+      ctx.restore()
+    }
     for(const z of droplets){
       const f = z.spin+t*.38
       const r = 265+60*z.power
@@ -344,14 +363,14 @@ window.createBrew = function createBrew(canvas, images) {
     const rise = ease(2.25,2.86,p)
     const finish = ease(3.27,4,p)
     const angle = pour*(1.05+.016*sin(t*1.37))-.57*exit
-    const potSize = 423+96*grindIn+196*brew-290*lift-96*exit
+    const potSize = 423+96*grindIn+232*brew-326*lift-96*exit
     const potX = mix(-.058*potSize,-183,lift)-78*exit
     const potY = mix(965-.416*potSize,244,lift)-246*exit+lift*sin(t*1.84)*4
     const level = (191-76*grindIn)*(1-brew)
     const grounds = (.57+.43*grindIn)*(1-ease(1.25,1.94,p))
     const coffeeX = potX+.06*potSize
     const coffeeY = potY+potSize*(-.046+level*.001-.066*grounds)
-    const cupSize = 430+382*finish
+    const cupSize = 430+382*finish+54*sin(PI*finish)
     const cupX = (1-finish)*(74+(1-rise)*90)
     const cupY = 965-cupSize*.467+(1-rise)*250
     const surface = cupY-cupSize*.245
@@ -362,8 +381,8 @@ window.createBrew = function createBrew(canvas, images) {
     shadow(coffeeX,962,potSize*.585,.78*(1-lift))
     shadow(cupX,964,cupSize*.47,rise*.84)
     carafe(potX,potY,potSize,angle,level,grounds,t,1-exit)
-    seedToDust(-1,p,t,coffeeX,coffeeY)
-    seedToDust(1,p,t,coffeeX,coffeeY)
+    seedToDust(-1,p,t,coffeeX,coffeeY,reduced)
+    seedToDust(1,p,t,coffeeX,coffeeY,reduced)
     if(water){
       const origin = coffeeX+56*cos(t*1.32)
       const depth = coffeeY-28

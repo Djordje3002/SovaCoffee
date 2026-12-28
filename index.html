@@ -9,11 +9,17 @@
 <link rel="icon" href="sun.svg">
 <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/bean.jpg" as="image">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <link rel="stylesheet" href="shop.css">
-<script defer src="brew.js?v=2"></script>
+<link rel="stylesheet" href="origins.css">
+<link rel="stylesheet" href="roast.css">
+<link rel="stylesheet" href="hours.css">
+<script defer src="brew.js?v=3"></script>
 <script defer src="shop.js"></script>
-<script defer src="app.js"></script>
+<script defer src="origins.js"></script>
+<script defer src="roast.js"></script>
+<script defer src="app.js?v=3"></script>
+<script defer src="hours.js"></script>
 </head>
 <body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="arr" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol></svg>
@@ -21,7 +27,7 @@
 <header class="top">
   <a href="#home" class="logo" aria-label="Sova home">Sova<sup>™</sup></a>
   <nav id="links" aria-label="Main">
-    <a href="#shop">Shop coffee</a><a href="#guide">Brew guide</a><a href="#story">Our story</a>
+    <a href="#shop">Shop coffee</a><a href="#origins">Origins</a><a href="#roast">Roasting</a><a href="#guide">Brew guide</a><a href="#story">Our story</a>
   </nav>
   <button id="bag"><svg width="17" height="19" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 7h14l1.5 13h-17zM6.5 9V5a3.5 3.5 0 0 1 7 0v4"/></svg><span>Bag (<span id="count">0</span>)</span></button>
   <button id="menu" aria-controls="links" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
@@ -49,6 +55,8 @@
     </div>
   </section>
   <section id="shop"></section>
+  <section id="origins"></section>
+  <section id="roast"></section>
   <section id="guide">
     <div>
       <div class="label">Brew guide</div>
@@ -61,14 +69,43 @@
       <input type="range" min="10" max="50" value="18" id="dose">
       <dl aria-live="polite"><div><dt id="liquid">Water</dt><dd id="water">288 g</dd></div><div><dt>Grind</dt><dd id="grind">Medium</dd></div><div><dt>Time</dt><dd id="minutes">3 min</dd></div></dl>
       <p id="tip">Wet the grounds with 54 g of water. Wait 30 seconds, then pour the rest in slow circles.</p>
+      <a href="#timer" class="open-clock">Go to brew timer <svg aria-hidden="true"><use href="#arr"/></svg></a>
     </div>
   </section>
+  <section id="timer" aria-labelledby="clock-heading">
+    <div class="time-copy">
+      <div class="label" id="method">Pour-over · 18 g</div>
+      <h2 id="clock-heading">Brew <em>along.</em></h2>
+      <p id="instruction" role="status">Start the timer as you wet the grounds.</p>
+      <div class="clock-actions"><button id="toggle-clock">Start timer</button><button id="reset-clock" disabled>Reset</button><a href="#guide">Edit recipe</a></div>
+    </div>
+    <div class="sunset">
+      <div class="sun-face">
+        <svg class="rim" viewBox="0 0 400 400" aria-hidden="true">
+          <circle cx="200" cy="200" r="192"/>
+          <circle id="sweep" cx="200" cy="200" r="192" pathLength="1"/>
+        </svg>
+        <div class="sun-readout">
+          <span id="phase">Ready</span>
+          <span id="clock" role="timer" aria-label="Time remaining">03:00</span>
+          <span id="phase-index">Pour-over</span>
+        </div>
+      </div>
+    </div>
+    <svg class="hills" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1600 300"></svg>
+  </section>
   <section id="story">
-    <img alt="" width="86" height="58" src="sun.svg">
-    <div class="label">Our story</div>
-    <h2>We named our roastery after the Serbian word for <em>owl.</em></h2>
-    <p>Our first roasts happened after hours in Belgrade. We’d brew two cups side by side, let them cool, then argue over which one tasted more like cherries. That’s still how a coffee makes our list.</p>
-    <a href="#shop" class="cta">Explore the roasts<svg aria-hidden="true"><use href="#arr"/></svg></a>
+    <div class="story-photo">
+      <img loading="lazy" decoding="async" width="1122" height="1402" alt="Beans cooling under the brass drum of a coffee roaster in warm window light" src="assets/roastery.jpg">
+      <div class="dust" aria-hidden="true"></div>
+    </div>
+    <div class="story-copy">
+      <div class="label">Our story · Belgrade</div>
+      <h2>Roasted after <em>hours.</em></h2>
+      <p>Sova means owl in Serbian. We earned the name on long nights around a borrowed roaster in Belgrade.</p>
+      <p>We’d brew two cups side by side, let them cool, then argue over which one tasted more like cherries. That’s still how a coffee makes our list.</p>
+      <a href="#shop" class="cta">Explore the roasts<svg aria-hidden="true"><use href="#arr"/></svg></a>
+    </div>
   </section>
 </main>
 <footer><a href="#home" class="logo">Sova<sup>™</sup></a><span>Concept store · Demo checkout</span><a href="#home">Back to top ↑</a></footer>

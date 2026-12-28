@@ -76,7 +76,7 @@
   }
   play.onclick=()=>{
     if(playing){stop();return}
-    if(progress>3.96)progress=0
+    if(progress>3.96)progress=time=0
     elapsed=filmOffset(progress)
     playing=true
     play.classList.add('running')
@@ -92,7 +92,7 @@
     last=now
     if(!visible||document.hidden)return
     const still=reduce.matches
-    time+=dt
+    if(draw)time+=dt
     if(playing){
       elapsed+=dt
       const n=clamp((elapsed-1.3)/4.4,0,4),f=n%1
@@ -111,7 +111,14 @@
     copy.style.opacity=1-strength*.16
     const notes=smooth((progress-3.64)/.36)
     $('#notes').style.opacity=notes
-    $('#notes').style.translate=(1-notes)*50+'px '+(1-notes)*-38+'px'
+    if(notes>0){
+      $$('#notes span').forEach((tag,j)=>{
+        const f=smooth((notes-j*.14)/.72)
+        tag.style.opacity=f
+        tag.style.translate=(1-f)*(90-j*10)+'px '+(1-f)*(j-1)*75+'px'
+        tag.style.rotate=(1-f)*(j%2?23:-18)+'deg'
+      })
+    }
     px+=(dx-px)*(1-Math.exp(-dt*4));py+=(dy-py)*(1-Math.exp(-dt*4))
     const mobile=portrait.matches
     const x=w*(mobile?.5:.573)+(still?0:px*9)
@@ -126,11 +133,11 @@
   menu.onclick=()=>menu.setAttribute('aria-expanded',String(menu.getAttribute('aria-expanded')!=='true'))
   document.addEventListener('click',e=>{
     if(!menu.contains(e.target))closeMenu()
-    if(e.target.closest('a,#bag,.sv-open'))stop()
+    if(e.target.closest('a,#menu,#bag,.sv-open'))stop()
   })
   window.addEventListener('keydown',e=>{
     if(e.key==='Escape'){closeMenu();stop()}
-    if(e.metaKey||e.ctrlKey||e.altKey||$('dialog[open]')||e.target.matches('input,textarea,select'))return
+    if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||$('dialog[open]')||e.target.matches('input,textarea,select'))return
     if(['PageUp','PageDown','Home','End'].includes(e.key)||(e.key===' '&&!e.target.closest('button')))stop()
     if(scrollY<=limit+1 && e.key.startsWith('Arrow')){
       e.preventDefault()
@@ -138,11 +145,12 @@
     }
   })
   for(const event of ['wheel','touchmove'])window.addEventListener(event,stop,{passive:true})
-  window.addEventListener('scroll',()=>{
+  function locate(){
     $('.top').classList.toggle('solid',scrollY>limit-2)
-    visible=scrollY<home.offsetHeight
+    visible=scrollY<limit+h
     if(visible)schedule()
-  },{passive:true})
+  }
+  window.addEventListener('scroll',locate,{passive:true})
   window.addEventListener('pointermove',e=>{
     if(e.pointerType==='mouse'){dx=2*e.clientX/w-1;dy=2*e.clientY/h-1}
   })
@@ -151,6 +159,7 @@
   document.addEventListener('close',schedule,true)
   reduce.addEventListener('change',()=>{stop();schedule()})
   resize()
+  locate()
   const images={}
   Promise.all(['bean','cup','carafe'].map(name=>{
     const img=images[name]=new Image()
